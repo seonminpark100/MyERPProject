@@ -1,0 +1,42 @@
+a {
+  text-decoration: none !important;
+  color: black !important;
+}
+
+/* ===== 사이드바 링크 스타일 ===== */
+/* 상위 메뉴 링크 (예: 재고관리, 영업관리) */
+.sidebar .sideLink {
+  font-size: 1.1rem; 
+  font-weight: bold; 
+  display: block; /* 링크의 클릭 가능 영역을 전체 너비로 확장 */
+  padding: 8px 0; /* 상하 여백 추가 */
+  width: 100%;
+}
+
+.sidebar .sideLink:hover {
+  background-color: #C5BAFF;
+}
+
+/* 하위 메뉴 링크 */
+.sidebar .sideLinkDetail {
+  font-size: 0.9rem; 
+  display: block;
+  margin-left: 15px;
+  padding: 6px 0;
+  width: 100%;
+}
+
+.sidebar .sideLinkDetail:hover {
+  background-color: #C5BAFF;
+}
+
+/* 현재 활성화된 링크 배경색 */
+#activatedLink {
+  background-color: #C5BAFF;
+}
+
+/* [수정] 부모 메뉴(펼치기/접기) 스타일에도 font-weight: bold를 추가합니다. */
+.sidebar .sideElement {
+  font-size: 1.1rem; 
+  font-weight: bold;
+}

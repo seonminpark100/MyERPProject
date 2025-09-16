@@ -1,0 +1,76 @@
+/* class name : color
+cancel-button : 글자만 빨간색
+submit-button : #E8F9FF
+basic-button : #C5BAFF
+reset-button : #fffcee */
+
+.cancel-button {
+  background-color: #C5BAFF !important;
+  border-color: #C5BAFF !important;
+  color: red !important;
+}
+
+.cancel-button:hover{
+  background-color: #C5BAFF !important;
+  border-color: black !important;
+  color: red !important;
+}
+
+.cancel-button:active{
+  background-color: black !important;
+  border-color: black !important;
+  color: red !important;
+}
+
+.submit-button {
+  background-color: #E8F9FF !important;
+  border-color: #E8F9FF !important;
+  color: black !important;
+}
+
+.submit-button:hover{
+  background-color: #E8F9FF !important;
+  border-color: black !important;
+  color: black !important;
+}
+
+.submit-button:active{
+  background-color: black !important;
+  border-color: black !important;
+  color: black !important;
+}
+
+.basic-button {
+  background-color: #C5BAFF !important;
+  border-color: #C5BAFF !important;
+  color: black !important;
+}
+
+.basic-button:hover{
+  background-color: #C5BAFF !important;
+  border-color: black !important;
+  color: black !important;
+}
+
+.basic-button:active{
+  background-color: black !important;
+  border-color: black !important;
+  color: black !important;
+}
+
+.reset-button {
+  background-color: #fffcee !important;
+  color: black !important;
+}
+
+a{
+  text-decoration: none !important;
+}
+
+.deleteRow{
+  color: red !important;
+}
+
+th{
+  background-color: #C5BAFF !important;
+}

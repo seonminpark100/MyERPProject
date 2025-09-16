@@ -1,0 +1,45 @@
+@charset "UTF-8";
+.login-card {
+width: 700px;
+background-color: transparent;
+border: none; 
+box-shadow: none; 
+}
+.login-container {
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+}
+
+.login-card {
+width: 700px;
+}
+
+.login-logo {
+max-width: 600px;
+height: auto;
+}
+
+.form-group {
+text-align: center;
+}
+
+.login-form-input {
+width: 60%;
+margin: auto;
+}
+
+.btn-custom-primary {
+background-color: #C4D9FF;
+border-color: #E8F9FF;
+color: #000;
+width: 40%; 
+margin: 0 auto;
+display: block;
+}
+
+.btn-custom-primary:hover {
+background-color: #d1e9f4;
+border-color: #d1e9f4;
+}
