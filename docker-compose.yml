@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  # 1. MySQL 데이터베이스 서비스
+  db:
+    image: mysql:8.0
+    container_name: erp-mysql
+    restart: always # 컨테이너 중지 시 자동으로 재시작
+    environment:
+      # 아래 값들은 MicroSonicERP의 application.properties에 있는 DB 설정과 일치해야 합니다.
+      MYSQL_ROOT_PASSWORD: root_password_example # 루트 비밀번호
+      MYSQL_DATABASE: microsonicerp  # DB 이름
+      MYSQL_USER: codecampus          # DB 사용자 이름
+      MYSQL_PASSWORD: 123456          # DB 사용자 비밀번호
+    volumes:
+      # 데이터 영속성을 위해 볼륨 사용 (서버 재시작해도 데이터 보존)
+      - mysql-data:/var/lib/mysql
+      # 초기 데이터베이스 스키마 및 데이터 주입 
+      - ./Create_tables_for_ERP_System.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      # 외부 접속이 필요하다면 3306 포트를 노출
+      - "3306:3306"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+  # 2. Spring Boot 백엔드 서비스
+  backend:
+    build:
+      context: ./MicroSonicERP # MicroSonicERP 폴더를 빌드 컨텍스트로 지정
+      dockerfile: Dockerfile
+    container_name: erp-backend
+    restart: always
+    environment:
+      # 중요: DB 호스트 이름을 서비스 이름 'db'로 설정합니다. (127.0.0.1 대신 'db' 사용)
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/microsonicerp?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+      SPRING_DATASOURCE_USERNAME: codecampus
+      SPRING_DATASOURCE_PASSWORD: 123456
+    ports:
+      # 호스트의 8080 포트를 백엔드의 8586 포트와 연결합니다.
+      - "8080:8586"
+    depends_on:
+      - db # DB가 먼저 실행되도록 의존성 설정
+
+  # 3. 프론트엔드 서비스
+  frontend:
+    build:
+      context: ./frontend # frontend 폴더를 빌드 컨텍스트로 지정
+      dockerfile: Dockerfile
+    container_name: erp-frontend
+    restart: always
+    ports:
+      # 호스트의 80 포트를 프론트엔드의 80 포트와 연결합니다. (외부 접속을 위한 기본 포트)
+      - "80:80"
+    depends_on:
+      - backend 
+
+# 데이터 영속성 유지를 위한 볼륨 정의
+volumes:
+  mysql-data:

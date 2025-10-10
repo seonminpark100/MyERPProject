@@ -33,8 +33,7 @@
 		</style>
 	</head>
 	<body>
-		<%@ include file="topnav.jsp" %>
-		<%@ include file="SideBar.jsp" %>
+
 		<div class="main-content">
 			<button class="cancel-button">cancel-button</button>
 			<button class="submit-button">submit-button #C4D9FF</button>
