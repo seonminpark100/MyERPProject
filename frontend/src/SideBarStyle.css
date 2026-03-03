@@ -35,7 +35,7 @@ a {
   background-color: #C5BAFF;
 }
 
-/* [수정] 부모 메뉴(펼치기/접기) 스타일에도 font-weight: bold를 추가합니다. */
+
 .sidebar .sideElement {
   font-size: 1.1rem; 
   font-weight: bold;

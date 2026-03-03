@@ -37,7 +37,7 @@ const AppContent = () => {
     useEffect(() => {
         const checkLoginStatus = async () => {
             try {
-                const response = await axios.get('http://localhost:8586/check-login-status', { withCredentials: true });
+                const response = await axios.get('/check-login-status', { withCredentials: true });
                 if (response.data.isLoggedIn) {
                     setIsLoggedIn(true); 
                 }
@@ -58,7 +58,7 @@ const AppContent = () => {
 
     const handleLogout = async () => {
         try {
-            await axios.post('http://localhost:8586/logout', {}, { withCredentials: true });
+            await axios.post('/logout', {}, { withCredentials: true });
         } catch (error) {
             console.error("Server logout failed:", error);
         } finally {

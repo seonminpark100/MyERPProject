@@ -13,7 +13,7 @@ const SalaryStandardsPage = () => {
         const fetchEmployees = async () => {
             setIsLoading(true);
             try {
-                const response = await axios.get('http://localhost:8586/api/organization/employees', { withCredentials: true });
+                const response = await axios.get('/api/organization/employees', { withCredentials: true });
                 const employeesWithSalary = response.data.map(emp => ({
                     ...emp,
                     annualSalary: emp.annualSalary || 0
@@ -50,10 +50,10 @@ const SalaryStandardsPage = () => {
         const employeesToSave = employees.filter(emp => modifiedEmployees.has(emp.empId));
         
         const savePromises = employeesToSave.map(emp => {
-            return axios.put(`http://localhost:8586/api/organization/employees/${emp.empId}/salary`, 
-                { annualSalary: Number(emp.annualSalary) || 0 }, 
+            return axios.put(`/api/organization/employees/${emp.empId}/salary`,
+                { annualSalary: Number(emp.annualSalary) || 0 },
                 { withCredentials: true }
-            );
+              );
         });
 
         try {

@@ -21,15 +21,13 @@ const Login = ({ onLoginSuccess }) => {
         try {
 
             const response = await axios.post(
-                'http://localhost:8586/myLoginAction.do',
+                '/myLoginAction.do',
                 params,
                 {
-                    withCredentials: true,
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
+                  withCredentials: true,
+                  headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                 }
-            );
+              );
             if (response.status === 200) {
                 console.log('Login successful');
                 onLoginSuccess(); 
