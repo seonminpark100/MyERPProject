@@ -10,6 +10,8 @@ import java.util.List;
 
 @Repository
 public interface AttendanceRepository extends JpaRepository<Attendance, String> {
+	
+	long countByStatus(String status);
 
     @Query("SELECT a FROM Attendance a WHERE a.employee.empId = :empId ORDER BY a.attendanceDate DESC")
     List<Attendance> findAttendanceByEmployeeId(@Param("empId") String empId);
