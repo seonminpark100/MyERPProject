@@ -102,6 +102,17 @@ function SideBar() {
                         홈
                     </Nav.Link>
                     <hr />
+                    <div className="sideElement">그룹웨어</div>
+                    <Nav className="sb-sidenav-menu-nested flex-column">
+                        <Nav.Link
+                            className="sideLinkDetail"
+                            id={isActive("/groupware") ? "activatedLink" : ""}
+                            as={Link}
+                            to="/groupware"
+                        >
+                            그룹웨어 홈
+                        </Nav.Link>
+                    </Nav>
                     <div className="sideElement">회계관리</div>
                     <Nav className="sb-sidenav-menu-nested flex-column">
                         <Nav.Link
@@ -135,6 +146,14 @@ function SideBar() {
                             to="/accounting/transactions/my-references"
                         >
                             참조 문서
+                        </Nav.Link>
+                        <Nav.Link
+                            className="sideLinkDetail"
+                            id={isActive("/accounting/reports/monthly-finance") ? "activatedLink" : ""}
+                            as={Link}
+                            to="/accounting/reports/monthly-finance"
+                        >
+                            월간 재무 요약
                         </Nav.Link>
                     </Nav>
                     <div className="sideElement">인사관리</div>

@@ -14,6 +14,8 @@ import ApprovalPage from './components/Transaction/ApprovalPage.jsx';
 import { ToastContainer } from 'react-toastify'; 
 import 'react-toastify/dist/ReactToastify.css'; 
 import MyReferencesPage from './components/Transaction/MyReferencesPage.jsx';
+import AccountingReportPage from './components/Transaction/AccountingReportPage.jsx';
+import GroupwareHomePage from './components/groupware/GroupwareHomePage.jsx';
 
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css';
@@ -77,6 +79,7 @@ const AppContent = () => {
                 <Route path="/login" element={isLoggedIn ? <Navigate to="/" replace /> : <Login onLoginSuccess={handleLoginSuccess} />} />
                 <Route path="/" element={<AuthChecker isLoggedIn={isLoggedIn}><Home isLoggedIn={isLoggedIn} handleLogout={handleLogout} /></AuthChecker>}>
                     <Route index element={<Dashboard />} />
+                    <Route path="groupware" element={<GroupwareHomePage />} />
                     
                     <Route path="hr/management" element={<HumanResourcePage />} />
                     <Route path="certificate" element={<CertificatePage />} />
@@ -86,6 +89,7 @@ const AppContent = () => {
                     <Route path="accounting/transactions/my-submissions" element={<MySubmissionsPage />} />
                     <Route path="approvals" element={<ApprovalPage />} />
                     <Route path="accounting/transactions/my-references" element={<MyReferencesPage />} /> 
+                    <Route path="accounting/reports/monthly-finance" element={<AccountingReportPage />} /> 
                 </Route>
             </Routes>
             <ToastContainer />

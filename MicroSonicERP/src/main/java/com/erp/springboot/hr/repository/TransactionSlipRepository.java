@@ -13,6 +13,9 @@ import java.util.Optional;
 @Repository
 public interface TransactionSlipRepository extends JpaRepository<TransactionSlip, Long> {
 
+	long countByStatus(ApprovalStatus status);
+
+    long countByStatusAndAuthor_EmpId(ApprovalStatus status, String empId);
     
     //  ID로 전표를 조회할 때, N+1 문제 방지를 위해 결재선 정보를 함께 fetch join 합니다. processApproval 메서드에서 사용됩니다.
     @Query("SELECT ts FROM TransactionSlip ts JOIN FETCH ts.approvalLines WHERE ts.id = :id")
@@ -52,4 +55,7 @@ public interface TransactionSlipRepository extends JpaRepository<TransactionSlip
     List<TransactionSlip> findByReferrerId(@Param("referrerId") String referrerId);
     
     long countByAuthor_EmpId(String empId);
+    
+    @Query("SELECT DISTINCT ts FROM TransactionSlip ts LEFT JOIN FETCH ts.items WHERE ts.status = :status AND ts.transactionDate BETWEEN :startDate AND :endDate")
+    List<TransactionSlip> findByStatusAndTransactionDateBetweenWithItems(@Param("status") ApprovalStatus status, @Param("startDate") java.time.LocalDate startDate, @Param("endDate") java.time.LocalDate endDate);
 }
